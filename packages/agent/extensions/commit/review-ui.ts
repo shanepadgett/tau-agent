@@ -725,7 +725,7 @@ class CommitFlowPanel implements Component, Focusable {
 		return this.groupList;
 	}
 
-	private renderBody(width: number): string[] {
+	private renderBody(width: number): readonly string[] {
 		if (this.working) {
 			// Pi's Loader prepends a blank line; the panel already separates title from body.
 			const lines = this.working.render(width);

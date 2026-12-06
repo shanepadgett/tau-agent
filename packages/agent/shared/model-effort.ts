@@ -22,7 +22,7 @@ export interface EffortCandidateOptions {
 
 const MODEL_PREFERENCES: Record<ModelEffort, readonly ProviderPreference[]> = {
 	quick: [
-		{ provider: "openai-codex", models: [{ model: "gpt-6-luna", reasoning: "medium" }] },
+		{ provider: "openai-codex", models: [{ model: "gpt-6.1-sol", reasoning: "medium" }] },
 		{ provider: "openai", models: [{ model: "gpt-6-luna", reasoning: "medium" }] },
 		{ provider: "xai", models: [{ model: "grok-4.7", reasoning: "medium" }] },
 		{ provider: "anthropic", models: [{ model: "claude-haiku-5-5", reasoning: "medium" }] },

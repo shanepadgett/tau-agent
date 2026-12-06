@@ -14,7 +14,7 @@ class PreviewFrame implements Component {
 		this.child = child;
 	}
 
-	render(width: number): string[] {
+	render(width: number): readonly string[] {
 		if (width < 5) return this.child.render(width);
 		const innerWidth = width - 4;
 		const border = (text: string) => this.theme.fg("border", text);
