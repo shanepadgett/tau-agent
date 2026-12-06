@@ -61,7 +61,10 @@ export async function generatePlan(
 	const prompt = buildPlanPrompt(evidence, previousPlan, regenerationNote, options?.avoidBreakingChanges ?? false);
 	const { value } = await generateToolValidated(
 		ctx,
-		await resolveEffortCandidates(ctx, commitEffort(evidence.files), { includeParentModel: true }),
+		await resolveEffortCandidates(ctx, commitEffort(evidence.files), {
+			includeParentModel: true,
+			preferredProvider: ctx.model?.provider,
+		}),
 		prompt,
 		COMMIT_PLAN_TOOL,
 		(input) => commitGroupsFromToolInput(input, evidence.files),
@@ -100,7 +103,10 @@ export async function regenerateMessage(
 	);
 	return generateValidated(
 		ctx,
-		await resolveEffortCandidates(ctx, commitEffort(selected), { includeParentModel: true }),
+		await resolveEffortCandidates(ctx, commitEffort(selected), {
+			includeParentModel: true,
+			preferredProvider: ctx.model?.provider,
+		}),
 		prompt,
 		requireCommitMessage,
 		undefined,
